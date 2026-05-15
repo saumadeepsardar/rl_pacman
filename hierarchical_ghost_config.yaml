@@ -1,0 +1,72 @@
+# hierarchical_ghost_config.yaml
+# Isolated hierarchical ghost training configuration.
+#
+# This config keeps hierarchical ghost artifacts away from DQN, Q-learning, and
+# PPO. It uses smallClassic first so we can validate the ghost hierarchy quickly
+# before moving to mediumClassic.
+
+env:
+  layout: "smallClassic"
+  num_ghosts: 1
+  timeout: 60
+
+training:
+  num_episodes: 1000
+  eval_episodes: 10
+  save_interval: 100
+  plot_interval: 200
+  results_dir: "./results/hierarchical_ghost"
+  max_steps_per_episode: 500
+
+hyperparameters:
+  gamma: 0.99
+  learning_rate: 0.0001
+
+  # Meta/skill compatibility fields for HierarchicalPacmanAgent
+  alpha: 0.1
+  epsilon_start: 1.0
+  epsilon_end: 0.05
+  epsilon_decay_episodes: 1000
+  batch_size: 64
+  buffer_capacity: 20000
+  target_update_interval: 200
+  target_update_tau: 0.005
+  reward_scale: 0.1
+  reward_clip: 50.0
+  avoid_stop: true
+
+multiagent:
+  mode: "hierarchical"
+  alternating_interval: 50
+
+evaluation:
+  ghost_mode: "hierarchical"
+
+hierarchical:
+  ghost_mode: "hierarchical"
+
+  # Pacman hierarchy settings kept modest for this ghost-focused run.
+  goal_interval: 5
+  meta_lr: 0.0001
+  meta_gamma: 0.99
+  meta_epsilon_start: 0.5
+  meta_epsilon_end: 0.1
+  meta_epsilon_decay_steps: 3000
+  skill_alpha: 0.25
+  skill_epsilon: 0.12
+  skill_gamma: 0.95
+
+  # Hierarchical ghost settings.
+  ghost_goal_interval: 8
+  ghost_epsilon: 0.18
+  ghost_epsilon_end: 0.03
+  ghost_epsilon_decay: 0.00002
+  ghost_alpha: 0.22
+  ghost_gamma: 0.95
+  ghost_heuristic_weight: 0.35
+  ghost_catch_reward: 250.0
+  ghost_eaten_penalty: -250.0
+  ghost_progress_reward: 8.0
+  ghost_scared_distance_reward: 6.0
+  ghost_step_penalty: -0.2
+  ghost_avoid_stop: true
